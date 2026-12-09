@@ -880,6 +880,38 @@ body {
         transform: translateY(-1px);
     }
 
+/* ============================
+   ERROR PAGES (404 / 500)
+   ============================ */
+
+.error-page {
+    text-align: center;
+}
+
+.error-code {
+    font-family: 'PT Serif';
+    font-size: 5rem;
+    line-height: 1;
+    color: #f0b84c;
+    margin-bottom: 0.5rem;
+}
+
+.error-message {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.error-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+    .error-actions a {
+        text-decoration: none;
+    }
+
 .delete-info-box {
     background: rgba(10, 15, 40, 0.9);
     padding: 1.5rem;
