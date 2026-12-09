@@ -82,4 +82,11 @@ The current version of the project is the foundation of the system and will be e
 
 5. Start the application.
 
-Matches and teams are seeded automatically by the migrations, so no extra setup is needed. No other environment variables or credentials are required; register a new account from the Register page to start betting.
+Matches and teams are seeded automatically by the migrations, so no extra setup is needed. No other environment variables are required.
+
+The migrations also seed two roles (`Administrator` and `User`) and an administrator account:
+
+- Email: `admin@esports.com`
+- Password: `Admin123!`
+
+Every account created from the Register page gets the `User` role.

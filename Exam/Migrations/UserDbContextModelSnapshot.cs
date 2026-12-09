@@ -244,6 +244,25 @@ namespace Exam.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "9e58066f-d7ab-405f-9637-513808e8b9fa",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "c2f8a3e1-5d4b-4f6a-9e7c-1b2d3e4f5a6b",
+                            Email = "admin@esports.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@ESPORTS.COM",
+                            NormalizedUserName = "ADMIN@ESPORTS.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEM3pe8igR+kGkAMuCszDygOc4BmeF7dpc0MTMSPM6jshwwhrC5tS8ODbwQmb1Mf75Q==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "7a04b3cf-b558-4bdf-8ac6-cad4f6460104",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@esports.com",
+                            WalletBalance = 5000
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -271,6 +290,22 @@ namespace Exam.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "1db653cc-9b44-4616-9e90-dde95018e415",
+                            ConcurrencyStamp = "3b04c634-f827-41af-9515-bee7c14a4588",
+                            Name = "Administrator",
+                            NormalizedName = "ADMINISTRATOR"
+                        },
+                        new
+                        {
+                            Id = "e5813707-b718-4eec-9cdc-b2be4034955a",
+                            ConcurrencyStamp = "b16f7f3d-bff6-472d-9bc6-539fcf9ae56c",
+                            Name = "User",
+                            NormalizedName = "USER"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -360,6 +395,13 @@ namespace Exam.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "9e58066f-d7ab-405f-9637-513808e8b9fa",
+                            RoleId = "1db653cc-9b44-4616-9e90-dde95018e415"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
