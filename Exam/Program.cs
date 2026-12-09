@@ -35,6 +35,8 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseStatusCodePagesWithReExecute("/Home/StatusCodeError", "?statusCode={0}");
+
 app.UseHttpsRedirection();
 app.UseRouting();
 
