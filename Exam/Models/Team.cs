@@ -16,5 +16,9 @@ namespace Exam.Models
 
         [Range(1, 12)]
         public int Ranking { get; set; }
+
+        public ICollection<Match> MatchesAsTeamA { get; set; } = new List<Match>();
+
+        public ICollection<Match> MatchesAsTeamB { get; set; } = new List<Match>();
     }
 }

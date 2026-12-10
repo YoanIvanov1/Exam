@@ -12,7 +12,7 @@
         {
             <li class="match-item">
                 <span class="match-teams">@match.TeamA vs @match.TeamB</span>
-                <span class="match-info">@match.Date.ToString("MMMM dd, yyyy") — @match.Location</span>
+                <span class="match-info">@match.Tournament — @match.Date.ToString("MMMM dd, yyyy") — @match.Location</span>
 
                 <a asp-controller="Bets" asp-action="Create" asp-route-matchId="@match.Id" class="bet-btn">Place Bet</a>
             </li>

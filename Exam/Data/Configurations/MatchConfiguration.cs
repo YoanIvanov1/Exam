@@ -8,11 +8,26 @@ namespace Exam.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Match> builder)
         {
+            builder.HasOne(m => m.TeamA)
+                .WithMany(t => t.MatchesAsTeamA)
+                .HasForeignKey(m => m.TeamAId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(m => m.TeamB)
+                .WithMany(t => t.MatchesAsTeamB)
+                .HasForeignKey(m => m.TeamBId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(m => m.Tournament)
+                .WithMany(t => t.Matches)
+                .HasForeignKey(m => m.TournamentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasData(
-                new Match { Id = 1, TeamA = "LR", TeamB = "G2", Date = new DateTime(2024, 7, 15), Location = "Stadium A" },
-                new Match { Id = 2, TeamA = "KC", TeamB = "MKOI", Date = new DateTime(2024, 7, 16), Location = "Stadium B" },
-                new Match { Id = 3, TeamA = "LR", TeamB = "KC", Date = new DateTime(2024, 7, 17), Location = "Stadium C" },
-                new Match { Id = 4, TeamA = "G2", TeamB = "MKOI", Date = new DateTime(2024, 7, 18), Location = "Stadium D" }
+                new Match { Id = 1, TeamAId = 1, TeamBId = 2, TournamentId = 1, Date = new DateTime(2024, 7, 15), Location = "Stadium A" },
+                new Match { Id = 2, TeamAId = 4, TeamBId = 3, TournamentId = 1, Date = new DateTime(2024, 7, 16), Location = "Stadium B" },
+                new Match { Id = 3, TeamAId = 1, TeamBId = 4, TournamentId = 1, Date = new DateTime(2024, 7, 17), Location = "Stadium C" },
+                new Match { Id = 4, TeamAId = 2, TeamBId = 3, TournamentId = 1, Date = new DateTime(2024, 7, 18), Location = "Stadium D" }
             );
         }
     }

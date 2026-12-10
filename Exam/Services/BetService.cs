@@ -1,4 +1,4 @@
-using Exam.Data;
+﻿using Exam.Data;
 using Exam.Models;
 using Exam.Services.Contracts;
 using Exam.ViewModels;
@@ -24,9 +24,9 @@ namespace Exam.Services
                 .Select(b => new BetViewModel
                 {
                     Id = b.Id,
-                    MatchTitle = b.Match.TeamA + " vs " + b.Match.TeamB,
+                    MatchTitle = b.Match.TeamA.Name + " vs " + b.Match.TeamB.Name,
                     MatchDate = b.Match.Date,
-                    Team = b.Team,
+                    Team = b.Team.Name,
                     Amount = b.Amount,
                     PlacedAt = b.PlacedAt
                 })
@@ -41,9 +41,9 @@ namespace Exam.Services
                 .Select(b => new BetViewModel
                 {
                     Id = b.Id,
-                    MatchTitle = b.Match.TeamA + " vs " + b.Match.TeamB,
+                    MatchTitle = b.Match.TeamA.Name + " vs " + b.Match.TeamB.Name,
                     MatchDate = b.Match.Date,
-                    Team = b.Team,
+                    Team = b.Team.Name,
                     Amount = b.Amount,
                     PlacedAt = b.PlacedAt
                 })
@@ -58,9 +58,11 @@ namespace Exam.Services
                 .Select(m => new BetFormViewModel
                 {
                     MatchId = m.Id,
-                    TeamA = m.TeamA,
-                    TeamB = m.TeamB,
-                    Team = m.TeamA
+                    TeamAId = m.TeamAId,
+                    TeamA = m.TeamA.Name,
+                    TeamBId = m.TeamBId,
+                    TeamB = m.TeamB.Name,
+                    TeamId = m.TeamAId
                 })
                 .FirstOrDefaultAsync();
         }
@@ -74,9 +76,11 @@ namespace Exam.Services
                 {
                     Id = b.Id,
                     MatchId = b.MatchId,
-                    TeamA = b.Match.TeamA,
-                    TeamB = b.Match.TeamB,
-                    Team = b.Team,
+                    TeamAId = b.Match.TeamAId,
+                    TeamA = b.Match.TeamA.Name,
+                    TeamBId = b.Match.TeamBId,
+                    TeamB = b.Match.TeamB.Name,
+                    TeamId = b.TeamId,
                     Amount = b.Amount
                 })
                 .FirstOrDefaultAsync();
@@ -92,7 +96,7 @@ namespace Exam.Services
                 return "The selected match could not be found.";
             }
 
-            if (model.Team != match.TeamA && model.Team != match.TeamB)
+            if (model.TeamId != match.TeamAId && model.TeamId != match.TeamBId)
             {
                 return "Please choose one of the two teams in this match.";
             }
@@ -108,7 +112,7 @@ namespace Exam.Services
             {
                 UserId = userId,
                 MatchId = match.Id,
-                Team = model.Team,
+                TeamId = model.TeamId,
                 Amount = model.Amount,
                 PlacedAt = DateTime.UtcNow
             };
@@ -131,7 +135,7 @@ namespace Exam.Services
                 return "The bet could not be found.";
             }
 
-            if (model.Team != bet.Match.TeamA && model.Team != bet.Match.TeamB)
+            if (model.TeamId != bet.Match.TeamAId && model.TeamId != bet.Match.TeamBId)
             {
                 return "Please choose one of the two teams in this match.";
             }
@@ -144,7 +148,7 @@ namespace Exam.Services
             }
 
             bet.User.WalletBalance -= difference;
-            bet.Team = model.Team;
+            bet.TeamId = model.TeamId;
             bet.Amount = model.Amount;
 
             await _context.SaveChangesAsync();

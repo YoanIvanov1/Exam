@@ -39,10 +39,8 @@ namespace Exam.Migrations
                     b.Property<DateTime>("PlacedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Team")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                    b.Property<int>("TeamId")
+                        .HasColumnType("int");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -52,9 +50,11 @@ namespace Exam.Migrations
 
                     b.HasIndex("MatchId");
 
+                    b.HasIndex("TeamId");
+
                     b.HasIndex("UserId");
 
-                    b.ToTable("Bets", (string)null);
+                    b.ToTable("Bets");
                 });
 
             modelBuilder.Entity("Exam.Models.Match", b =>
@@ -73,19 +73,24 @@ namespace Exam.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("TeamA")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                    b.Property<int>("TeamAId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("TeamB")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                    b.Property<int>("TeamBId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TournamentId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Matches", (string)null);
+                    b.HasIndex("TeamAId");
+
+                    b.HasIndex("TeamBId");
+
+                    b.HasIndex("TournamentId");
+
+                    b.ToTable("Matches");
 
                     b.HasData(
                         new
@@ -93,32 +98,36 @@ namespace Exam.Migrations
                             Id = 1,
                             Date = new DateTime(2024, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium A",
-                            TeamA = "LR",
-                            TeamB = "G2"
+                            TeamAId = 1,
+                            TeamBId = 2,
+                            TournamentId = 1
                         },
                         new
                         {
                             Id = 2,
                             Date = new DateTime(2024, 7, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium B",
-                            TeamA = "KC",
-                            TeamB = "MKOI"
+                            TeamAId = 4,
+                            TeamBId = 3,
+                            TournamentId = 1
                         },
                         new
                         {
                             Id = 3,
                             Date = new DateTime(2024, 7, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium C",
-                            TeamA = "LR",
-                            TeamB = "KC"
+                            TeamAId = 1,
+                            TeamBId = 4,
+                            TournamentId = 1
                         },
                         new
                         {
                             Id = 4,
                             Date = new DateTime(2024, 7, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium D",
-                            TeamA = "G2",
-                            TeamB = "MKOI"
+                            TeamAId = 2,
+                            TeamBId = 3,
+                            TournamentId = 1
                         });
                 });
 
@@ -145,7 +154,7 @@ namespace Exam.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Teams", (string)null);
+                    b.ToTable("Teams");
 
                     b.HasData(
                         new
@@ -207,7 +216,7 @@ namespace Exam.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tournaments", (string)null);
+                    b.ToTable("Tournaments");
 
                     b.HasData(
                         new
@@ -485,6 +494,12 @@ namespace Exam.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Exam.Models.Team", "Team")
+                        .WithMany()
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Exam.Models.User", "User")
                         .WithMany("Bets")
                         .HasForeignKey("UserId")
@@ -493,7 +508,36 @@ namespace Exam.Migrations
 
                     b.Navigation("Match");
 
+                    b.Navigation("Team");
+
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Exam.Models.Match", b =>
+                {
+                    b.HasOne("Exam.Models.Team", "TeamA")
+                        .WithMany("MatchesAsTeamA")
+                        .HasForeignKey("TeamAId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Exam.Models.Team", "TeamB")
+                        .WithMany("MatchesAsTeamB")
+                        .HasForeignKey("TeamBId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Exam.Models.Tournament", "Tournament")
+                        .WithMany("Matches")
+                        .HasForeignKey("TournamentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("TeamA");
+
+                    b.Navigation("TeamB");
+
+                    b.Navigation("Tournament");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -550,6 +594,18 @@ namespace Exam.Migrations
             modelBuilder.Entity("Exam.Models.Match", b =>
                 {
                     b.Navigation("Bets");
+                });
+
+            modelBuilder.Entity("Exam.Models.Team", b =>
+                {
+                    b.Navigation("MatchesAsTeamA");
+
+                    b.Navigation("MatchesAsTeamB");
+                });
+
+            modelBuilder.Entity("Exam.Models.Tournament", b =>
+                {
+                    b.Navigation("Matches");
                 });
 
             modelBuilder.Entity("Exam.Models.User", b =>

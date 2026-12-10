@@ -22,8 +22,9 @@ namespace Exam.Services
                 .Select(m => new MatchViewModel
                 {
                     Id = m.Id,
-                    TeamA = m.TeamA,
-                    TeamB = m.TeamB,
+                    TeamA = m.TeamA.Name,
+                    TeamB = m.TeamB.Name,
+                    Tournament = m.Tournament.Name,
                     Date = m.Date,
                     Location = m.Location
                 })

@@ -22,5 +22,7 @@ namespace Exam.Models
 
         [Range(0, 10000000)]
         public int PrizePool { get; set; }
+
+        public ICollection<Match> Matches { get; set; } = new List<Match>();
     }
 }
