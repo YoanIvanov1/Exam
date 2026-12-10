@@ -24,10 +24,10 @@ namespace Exam.Data.Configurations
                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasData(
-                new Match { Id = 1, TeamAId = 1, TeamBId = 2, TournamentId = 1, Date = new DateTime(2024, 7, 15), Location = "Stadium A" },
-                new Match { Id = 2, TeamAId = 4, TeamBId = 3, TournamentId = 1, Date = new DateTime(2024, 7, 16), Location = "Stadium B" },
-                new Match { Id = 3, TeamAId = 1, TeamBId = 4, TournamentId = 1, Date = new DateTime(2024, 7, 17), Location = "Stadium C" },
-                new Match { Id = 4, TeamAId = 2, TeamBId = 3, TournamentId = 1, Date = new DateTime(2024, 7, 18), Location = "Stadium D" }
+                new Match { Id = 1, TeamAId = 1, TeamBId = 2, TournamentId = 1, Date = new DateTime(2027, 1, 15), Location = "Stadium A" },
+                new Match { Id = 2, TeamAId = 4, TeamBId = 3, TournamentId = 1, Date = new DateTime(2027, 1, 16), Location = "Stadium B" },
+                new Match { Id = 3, TeamAId = 1, TeamBId = 4, TournamentId = 1, Date = new DateTime(2027, 1, 22), Location = "Stadium C" },
+                new Match { Id = 4, TeamAId = 2, TeamBId = 3, TournamentId = 1, Date = new DateTime(2027, 1, 23), Location = "Stadium D" }
             );
         }
     }

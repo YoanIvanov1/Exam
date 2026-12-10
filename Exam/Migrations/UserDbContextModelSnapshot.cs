@@ -96,7 +96,7 @@ namespace Exam.Migrations
                         new
                         {
                             Id = 1,
-                            Date = new DateTime(2024, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Date = new DateTime(2027, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium A",
                             TeamAId = 1,
                             TeamBId = 2,
@@ -105,7 +105,7 @@ namespace Exam.Migrations
                         new
                         {
                             Id = 2,
-                            Date = new DateTime(2024, 7, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Date = new DateTime(2027, 1, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium B",
                             TeamAId = 4,
                             TeamBId = 3,
@@ -114,7 +114,7 @@ namespace Exam.Migrations
                         new
                         {
                             Id = 3,
-                            Date = new DateTime(2024, 7, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Date = new DateTime(2027, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium C",
                             TeamAId = 1,
                             TeamBId = 4,
@@ -123,7 +123,7 @@ namespace Exam.Migrations
                         new
                         {
                             Id = 4,
-                            Date = new DateTime(2024, 7, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Date = new DateTime(2027, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium D",
                             TeamAId = 2,
                             TeamBId = 3,
