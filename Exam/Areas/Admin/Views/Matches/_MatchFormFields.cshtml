@@ -1,0 +1,31 @@
+@model MatchFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<input type="hidden" asp-for="Id" />
+
+<label asp-for="TeamAId"></label>
+<select asp-for="TeamAId" asp-items="Model.Teams">
+    <option value="">Choose a team</option>
+</select>
+<span asp-validation-for="TeamAId" class="text-danger"></span>
+
+<label asp-for="TeamBId"></label>
+<select asp-for="TeamBId" asp-items="Model.Teams">
+    <option value="">Choose a team</option>
+</select>
+<span asp-validation-for="TeamBId" class="text-danger"></span>
+
+<label asp-for="TournamentId"></label>
+<select asp-for="TournamentId" asp-items="Model.Tournaments">
+    <option value="">Choose a tournament</option>
+</select>
+<span asp-validation-for="TournamentId" class="text-danger"></span>
+
+<label asp-for="Date"></label>
+<input asp-for="Date" />
+<span asp-validation-for="Date" class="text-danger"></span>
+
+<label asp-for="Location"></label>
+<input asp-for="Location" />
+<span asp-validation-for="Location" class="text-danger"></span>

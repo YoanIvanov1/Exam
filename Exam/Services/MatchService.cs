@@ -1,6 +1,8 @@
 using Exam.Data;
+using Exam.Models;
 using Exam.Services.Contracts;
 using Exam.ViewModels;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace Exam.Services
@@ -29,6 +31,183 @@ namespace Exam.Services
                     Location = m.Location
                 })
                 .ToListAsync();
+        }
+
+        public async Task<MatchViewModel?> GetByIdAsync(int id)
+        {
+            return await _context.Matches
+                .AsNoTracking()
+                .Where(m => m.Id == id)
+                .Select(m => new MatchViewModel
+                {
+                    Id = m.Id,
+                    TeamA = m.TeamA.Name,
+                    TeamB = m.TeamB.Name,
+                    Tournament = m.Tournament.Name,
+                    Date = m.Date,
+                    Location = m.Location
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<MatchFormViewModel?> GetEditFormAsync(int id)
+        {
+            var model = await _context.Matches
+                .AsNoTracking()
+                .Where(m => m.Id == id)
+                .Select(m => new MatchFormViewModel
+                {
+                    Id = m.Id,
+                    TeamAId = m.TeamAId,
+                    TeamBId = m.TeamBId,
+                    TournamentId = m.TournamentId,
+                    Date = m.Date,
+                    Location = m.Location
+                })
+                .FirstOrDefaultAsync();
+
+            if (model != null)
+            {
+                await LoadOptionsAsync(model);
+            }
+
+            return model;
+        }
+
+        public async Task LoadOptionsAsync(MatchFormViewModel model)
+        {
+            model.Teams = await _context.Teams
+                .AsNoTracking()
+                .OrderBy(t => t.Name)
+                .Select(t => new SelectListItem
+                {
+                    Value = t.Id.ToString(),
+                    Text = t.Name
+                })
+                .ToListAsync();
+
+            model.Tournaments = await _context.Tournaments
+                .AsNoTracking()
+                .OrderBy(t => t.StartDate)
+                .Select(t => new SelectListItem
+                {
+                    Value = t.Id.ToString(),
+                    Text = t.Name
+                })
+                .ToListAsync();
+        }
+
+        public async Task<string?> CreateAsync(MatchFormViewModel model)
+        {
+            var error = await ValidateAsync(model);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            var match = new Match
+            {
+                TeamAId = model.TeamAId!.Value,
+                TeamBId = model.TeamBId!.Value,
+                TournamentId = model.TournamentId!.Value,
+                Date = model.Date!.Value,
+                Location = model.Location
+            };
+
+            _context.Matches.Add(match);
+            await _context.SaveChangesAsync();
+
+            return null;
+        }
+
+        public async Task<string?> EditAsync(MatchFormViewModel model)
+        {
+            var match = await _context.Matches
+                .Include(m => m.Bets)
+                .FirstOrDefaultAsync(m => m.Id == model.Id);
+
+            if (match == null)
+            {
+                return "The match could not be found.";
+            }
+
+            var error = await ValidateAsync(model);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            bool teamsChanged = match.TeamAId != model.TeamAId || match.TeamBId != model.TeamBId;
+
+            if (teamsChanged && match.Bets.Any())
+            {
+                return "The teams can't be changed because there are already bets on this match.";
+            }
+
+            match.TeamAId = model.TeamAId!.Value;
+            match.TeamBId = model.TeamBId!.Value;
+            match.TournamentId = model.TournamentId!.Value;
+            match.Date = model.Date!.Value;
+            match.Location = model.Location;
+
+            await _context.SaveChangesAsync();
+
+            return null;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var match = await _context.Matches
+                .Include(m => m.Bets)
+                .ThenInclude(b => b.User)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (match == null)
+            {
+                return false;
+            }
+
+            foreach (var bet in match.Bets)
+            {
+                bet.User.WalletBalance += bet.Amount;
+            }
+
+            _context.Matches.Remove(match);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
+        private async Task<string?> ValidateAsync(MatchFormViewModel model)
+        {
+            if (model.TeamAId == model.TeamBId)
+            {
+                return "Please choose two different teams.";
+            }
+
+            int teamsFound = await _context.Teams
+                .CountAsync(t => t.Id == model.TeamAId || t.Id == model.TeamBId);
+
+            if (teamsFound != 2)
+            {
+                return "The selected teams could not be found.";
+            }
+
+            var tournament = await _context.Tournaments.FindAsync(model.TournamentId);
+
+            if (tournament == null)
+            {
+                return "The selected tournament could not be found.";
+            }
+
+            if (model.Date < tournament.StartDate || model.Date > tournament.EndDate)
+            {
+                return $"The date must be between {tournament.StartDate:MMMM dd, yyyy} and {tournament.EndDate:MMMM dd, yyyy} for this tournament.";
+            }
+
+            return null;
         }
     }
 }
