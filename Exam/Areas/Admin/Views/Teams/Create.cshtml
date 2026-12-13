@@ -1,0 +1,22 @@
+@model TeamFormViewModel
+
+@{
+    ViewData["Title"] = "Add Team";
+}
+
+<div class="bet-crud-wrapper">
+    <h2 class="bet-crud-title">Add Team</h2>
+
+    <form asp-action="Create" method="post" class="bet-crud-form">
+        <partial name="_TeamFormFields" model="Model" />
+
+        <div class="bet-crud-actions">
+            <button type="submit" class="bet-btn-save">Add Team</button>
+            <a asp-action="Index" class="bet-btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,28 @@
+@model IEnumerable<TeamViewModel>
+
+@{
+    ViewData["Title"] = "Manage Teams";
+}
+
+<div class="teams-container">
+    <h1 class="teams-title">Manage Teams</h1>
+
+    <ul class="team-list">
+        @foreach (var team in Model)
+        {
+            <li class="team-item">
+                <span class="team-name">@team.Name</span>
+                <span class="team-meta">@team.Region — Rank @team.Ranking</span>
+
+                <div class="bet-form">
+                    <a asp-action="Edit" asp-route-id="@team.Id" class="edit-btn">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@team.Id" class="bet-btn-delete">Delete</a>
+                </div>
+            </li>
+        }
+    </ul>
+
+    <div class="bet-actions">
+        <a asp-action="Create" class="edit-btn">Add Team</a>
+    </div>
+</div>

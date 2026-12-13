@@ -1,0 +1,27 @@
+@model TeamViewModel
+
+@{
+    ViewData["Title"] = "Delete Team";
+}
+
+<div class="bet-crud-wrapper">
+    <h2 class="bet-crud-title">Delete Team</h2>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="delete-info-box">
+        <p><strong>Team:</strong> @Model.Name</p>
+        <p><strong>Region:</strong> @Model.Region</p>
+        <p><strong>Ranking:</strong> @Model.Ranking</p>
+        <p>A team can only be deleted when it has no matches.</p>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="bet-crud-actions">
+            <button type="submit" class="bet-btn-delete">Delete</button>
+            <a asp-action="Index" class="bet-btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
