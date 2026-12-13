@@ -20,9 +20,6 @@ namespace Exam.Models
         [Required]
         public DateTime EndDate { get; set; }
 
-        [Range(0, 10000000)]
-        public int PrizePool { get; set; }
-
         public ICollection<Match> Matches { get; set; } = new List<Match>();
     }
 }

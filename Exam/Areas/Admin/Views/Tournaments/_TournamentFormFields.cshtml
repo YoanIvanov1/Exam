@@ -1,0 +1,21 @@
+@model TournamentFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<input type="hidden" asp-for="Id" />
+
+<label asp-for="Name"></label>
+<input asp-for="Name" />
+<span asp-validation-for="Name" class="text-danger"></span>
+
+<label asp-for="Region"></label>
+<input asp-for="Region" />
+<span asp-validation-for="Region" class="text-danger"></span>
+
+<label asp-for="StartDate"></label>
+<input asp-for="StartDate" />
+<span asp-validation-for="StartDate" class="text-danger"></span>
+
+<label asp-for="EndDate"></label>
+<input asp-for="EndDate" />
+<span asp-validation-for="EndDate" class="text-danger"></span>

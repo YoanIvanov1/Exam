@@ -206,9 +206,6 @@ namespace Exam.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("PrizePool")
-                        .HasColumnType("int");
-
                     b.Property<string>("Region")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -227,7 +224,6 @@ namespace Exam.Migrations
                             Id = 1,
                             EndDate = new DateTime(2027, 3, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Name = "Winter Split",
-                            PrizePool = 200000,
                             Region = "Europe",
                             StartDate = new DateTime(2027, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -236,7 +232,6 @@ namespace Exam.Migrations
                             Id = 2,
                             EndDate = new DateTime(2027, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Name = "Spring Split",
-                            PrizePool = 250000,
                             Region = "Europe",
                             StartDate = new DateTime(2027, 4, 5, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
