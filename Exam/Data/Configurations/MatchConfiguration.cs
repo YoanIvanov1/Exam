@@ -18,6 +18,11 @@ namespace Exam.Data.Configurations
                 .HasForeignKey(m => m.TeamBId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            builder.HasOne(m => m.WinnerTeam)
+                .WithMany()
+                .HasForeignKey(m => m.WinnerTeamId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasOne(m => m.Tournament)
                 .WithMany(t => t.Matches)
                 .HasForeignKey(m => m.TournamentId)

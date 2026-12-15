@@ -21,6 +21,10 @@ namespace Exam.Models
 
         public Tournament Tournament { get; set; } = null!;
 
+        public int? WinnerTeamId { get; set; }
+
+        public Team? WinnerTeam { get; set; }
+
         [Required]
         public DateTime Date { get; set; }
 

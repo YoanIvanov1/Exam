@@ -89,6 +89,40 @@ namespace Exam.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        // GET: Set match result page
+        public async Task<IActionResult> Result(int id)
+        {
+            var model = await _matchService.GetResultFormAsync(id);
+
+            if (model == null)
+            {
+                return NotFound();
+            }
+
+            return View(model);
+        }
+
+        // POST: Set match result and pay out winning bets
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Result(MatchResultViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var error = await _matchService.SetResultAsync(model);
+
+            if (error != null)
+            {
+                ModelState.AddModelError(string.Empty, error);
+                return View(model);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
         // GET: Delete confirmation page
         public async Task<IActionResult> Delete(int id)
         {

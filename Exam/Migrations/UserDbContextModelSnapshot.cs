@@ -82,6 +82,9 @@ namespace Exam.Migrations
                     b.Property<int>("TournamentId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("WinnerTeamId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("TeamAId");
@@ -89,6 +92,8 @@ namespace Exam.Migrations
                     b.HasIndex("TeamBId");
 
                     b.HasIndex("TournamentId");
+
+                    b.HasIndex("WinnerTeamId");
 
                     b.ToTable("Matches");
 
@@ -531,11 +536,18 @@ namespace Exam.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Exam.Models.Team", "WinnerTeam")
+                        .WithMany()
+                        .HasForeignKey("WinnerTeamId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("TeamA");
 
                     b.Navigation("TeamB");
 
                     b.Navigation("Tournament");
+
+                    b.Navigation("WinnerTeam");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

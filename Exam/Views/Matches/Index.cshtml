@@ -14,7 +14,14 @@
                 <span class="match-teams">@match.TeamA vs @match.TeamB</span>
                 <span class="match-info">@match.Tournament — @match.Date.ToString("MMMM dd, yyyy") — @match.Location</span>
 
-                <a asp-controller="Bets" asp-action="Create" asp-route-matchId="@match.Id" class="bet-btn">Place Bet</a>
+                @if (match.Winner != null)
+                {
+                    <span class="match-info">Winner: @match.Winner</span>
+                }
+                else
+                {
+                    <a asp-controller="Bets" asp-action="Create" asp-route-matchId="@match.Id" class="bet-btn">Place Bet</a>
+                }
             </li>
         }
     </ul>

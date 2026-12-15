@@ -28,12 +28,16 @@
                     <div class="bet-body">
                         <p><strong>Team:</strong> @bet.Team</p>
                         <p><strong>Amount:</strong> @bet.Amount tokens</p>
+                        <p><strong>Status:</strong> @bet.Status</p>
                     </div>
 
-                    <div class="bet-actions">
-                        <a asp-action="Edit" asp-route-id="@bet.Id" class="edit-btn">Edit Bet</a>
-                        <a asp-action="Delete" asp-route-id="@bet.Id" class="bet-btn-delete">Delete</a>
-                    </div>
+                    @if (bet.Status == "Pending")
+                    {
+                        <div class="bet-actions">
+                            <a asp-action="Edit" asp-route-id="@bet.Id" class="edit-btn">Edit Bet</a>
+                            <a asp-action="Delete" asp-route-id="@bet.Id" class="bet-btn-delete">Delete</a>
+                        </div>
+                    }
                 </div>
             }
         }

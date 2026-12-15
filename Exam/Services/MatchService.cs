@@ -1,3 +1,4 @@
+using Exam.Common;
 using Exam.Data;
 using Exam.Models;
 using Exam.Services.Contracts;
@@ -27,6 +28,7 @@ namespace Exam.Services
                     TeamA = m.TeamA.Name,
                     TeamB = m.TeamB.Name,
                     Tournament = m.Tournament.Name,
+                    Winner = m.WinnerTeam != null ? m.WinnerTeam.Name : null,
                     Date = m.Date,
                     Location = m.Location
                 })
@@ -44,6 +46,7 @@ namespace Exam.Services
                     TeamA = m.TeamA.Name,
                     TeamB = m.TeamB.Name,
                     Tournament = m.Tournament.Name,
+                    Winner = m.WinnerTeam != null ? m.WinnerTeam.Name : null,
                     Date = m.Date,
                     Location = m.Location
                 })
@@ -132,6 +135,11 @@ namespace Exam.Services
                 return "The match could not be found.";
             }
 
+            if (match.WinnerTeamId != null)
+            {
+                return "A match with a result can't be edited.";
+            }
+
             var error = await ValidateAsync(model);
 
             if (error != null)
@@ -169,6 +177,11 @@ namespace Exam.Services
                 return false;
             }
 
+            if (match.WinnerTeamId != null)
+            {
+                return false;
+            }
+
             foreach (var bet in match.Bets)
             {
                 bet.User.WalletBalance += bet.Amount;
@@ -178,6 +191,56 @@ namespace Exam.Services
             await _context.SaveChangesAsync();
 
             return true;
+        }
+
+        public async Task<MatchResultViewModel?> GetResultFormAsync(int id)
+        {
+            return await _context.Matches
+                .AsNoTracking()
+                .Where(m => m.Id == id && m.WinnerTeamId == null)
+                .Select(m => new MatchResultViewModel
+                {
+                    MatchId = m.Id,
+                    TeamAId = m.TeamAId,
+                    TeamA = m.TeamA.Name,
+                    TeamBId = m.TeamBId,
+                    TeamB = m.TeamB.Name
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<string?> SetResultAsync(MatchResultViewModel model)
+        {
+            var match = await _context.Matches
+                .Include(m => m.Bets)
+                .ThenInclude(b => b.User)
+                .FirstOrDefaultAsync(m => m.Id == model.MatchId);
+
+            if (match == null)
+            {
+                return "The match could not be found.";
+            }
+
+            if (match.WinnerTeamId != null)
+            {
+                return "This match already has a result.";
+            }
+
+            if (model.WinnerTeamId != match.TeamAId && model.WinnerTeamId != match.TeamBId)
+            {
+                return "The winner must be one of the two teams in this match.";
+            }
+
+            match.WinnerTeamId = model.WinnerTeamId;
+
+            foreach (var bet in match.Bets.Where(b => b.TeamId == match.WinnerTeamId))
+            {
+                bet.User.WalletBalance += bet.Amount * BettingRules.WinMultiplier;
+            }
+
+            await _context.SaveChangesAsync();
+
+            return null;
         }
 
         private async Task<string?> ValidateAsync(MatchFormViewModel model)

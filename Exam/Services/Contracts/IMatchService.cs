@@ -19,7 +19,12 @@ namespace Exam.Services.Contracts
         // Returns an error message, or null when the match was updated.
         Task<string?> EditAsync(MatchFormViewModel model);
 
-        // Refunds all bets on the match before deleting it.
+        // Refunds all bets on the match before deleting it. Matches with a result can't be deleted.
         Task<bool> DeleteAsync(int id);
+
+        Task<MatchResultViewModel?> GetResultFormAsync(int id);
+
+        // Saves the winner and pays out the winning bets. Returns an error message, or null on success.
+        Task<string?> SetResultAsync(MatchResultViewModel model);
     }
 }
