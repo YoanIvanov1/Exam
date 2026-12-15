@@ -6,6 +6,9 @@ namespace Exam.Services.Contracts
     {
         Task<IEnumerable<MatchViewModel>> GetAllAsync();
 
+        // Returns one page of matches that contain the search term in a team, tournament or location.
+        Task<MatchListViewModel> GetPagedAsync(string? searchTerm, int? tournamentId, int page);
+
         Task<MatchViewModel?> GetByIdAsync(int id);
 
         Task<MatchFormViewModel?> GetEditFormAsync(int id);

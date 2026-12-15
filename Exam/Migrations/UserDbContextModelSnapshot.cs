@@ -133,6 +133,42 @@ namespace Exam.Migrations
                             TeamAId = 2,
                             TeamBId = 3,
                             TournamentId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Date = new DateTime(2027, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Stadium A",
+                            TeamAId = 1,
+                            TeamBId = 3,
+                            TournamentId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Date = new DateTime(2027, 4, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Stadium B",
+                            TeamAId = 2,
+                            TeamBId = 4,
+                            TournamentId = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Date = new DateTime(2027, 4, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Stadium C",
+                            TeamAId = 3,
+                            TeamBId = 4,
+                            TournamentId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Date = new DateTime(2027, 4, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Stadium D",
+                            TeamAId = 1,
+                            TeamBId = 2,
+                            TournamentId = 2
                         });
                 });
 

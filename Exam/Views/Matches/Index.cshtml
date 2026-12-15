@@ -1,4 +1,4 @@
-﻿@model IEnumerable<MatchViewModel>
+﻿@model MatchListViewModel
 
 @{
     ViewData["Title"] = "Matches";
@@ -7,8 +7,22 @@
 <div class="matches-container">
     <h1 class="matches-title">Upcoming Matches</h1>
 
+    <form asp-action="Index" method="get" class="search-form">
+        <input type="text" name="searchTerm" value="@Model.SearchTerm" maxlength="50" placeholder="Search by team, tournament or location" class="search-input" />
+        <select name="tournamentId" asp-items="Model.Tournaments" class="bet-select">
+            <option value="">All tournaments</option>
+        </select>
+        <button type="submit" class="bet-btn">Search</button>
+        <a asp-action="Index" class="bet-btn-cancel">Clear</a>
+    </form>
+
+    @if (!Model.Matches.Any())
+    {
+        <p class="no-bets">No matches found.</p>
+    }
+
     <ul class="match-list">
-        @foreach (var match in Model)
+        @foreach (var match in Model.Matches)
         {
             <li class="match-item">
                 <span class="match-teams">@match.TeamA vs @match.TeamB</span>
@@ -25,4 +39,6 @@
             </li>
         }
     </ul>
+
+    <partial name="_Pagination" model="Model" />
 </div>

@@ -35,6 +35,69 @@ namespace Exam.Services
                 .ToListAsync();
         }
 
+        public async Task<MatchListViewModel> GetPagedAsync(string? searchTerm, int? tournamentId, int page)
+        {
+            var query = _context.Matches.AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                string term = searchTerm.Trim();
+
+                query = query.Where(m =>
+                    m.TeamA.Name.Contains(term) ||
+                    m.TeamB.Name.Contains(term) ||
+                    m.Tournament.Name.Contains(term) ||
+                    m.Location.Contains(term));
+            }
+
+            if (tournamentId != null)
+            {
+                query = query.Where(m => m.TournamentId == tournamentId);
+            }
+
+            int totalItems = await query.CountAsync();
+            int totalPages = Math.Max(1, (int)Math.Ceiling(totalItems / (double)MatchListViewModel.PageSize));
+            int currentPage = Math.Clamp(page, 1, totalPages);
+
+            var matches = await query
+                .OrderBy(m => m.Date)
+                .ThenBy(m => m.Id)
+                .Skip((currentPage - 1) * MatchListViewModel.PageSize)
+                .Take(MatchListViewModel.PageSize)
+                .Select(m => new MatchViewModel
+                {
+                    Id = m.Id,
+                    TeamA = m.TeamA.Name,
+                    TeamB = m.TeamB.Name,
+                    Tournament = m.Tournament.Name,
+                    Winner = m.WinnerTeam != null ? m.WinnerTeam.Name : null,
+                    Date = m.Date,
+                    Location = m.Location
+                })
+                .ToListAsync();
+
+            var tournaments = await _context.Tournaments
+                .AsNoTracking()
+                .OrderBy(t => t.StartDate)
+                .Select(t => new SelectListItem
+                {
+                    Value = t.Id.ToString(),
+                    Text = t.Name
+                })
+                .ToListAsync();
+
+            return new MatchListViewModel
+            {
+                Matches = matches,
+                Tournaments = tournaments,
+                SearchTerm = searchTerm,
+                TournamentId = tournamentId,
+                CurrentPage = currentPage,
+                TotalPages = totalPages,
+                TotalItems = totalItems
+            };
+        }
+
         public async Task<MatchViewModel?> GetByIdAsync(int id)
         {
             return await _context.Matches
