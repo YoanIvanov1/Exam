@@ -1,0 +1,53 @@
+@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="profile-wrapper">
+
+    <div class="profile-header">
+        <h1 class="profile-title">Admin Dashboard</h1>
+    </div>
+
+    <div class="profile-info-card">
+        <h2 class="info-title">League Overview</h2>
+
+        <div class="info-row">
+            <span class="info-label">Registered Users:</span>
+            <span class="info-value">@Model.UsersCount</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Teams:</span>
+            <span class="info-value">@Model.TeamsCount</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Tournaments:</span>
+            <span class="info-value">@Model.TournamentsCount</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Matches:</span>
+            <span class="info-value">@Model.MatchesCount</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Bets Placed:</span>
+            <span class="info-value">@Model.BetsCount</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Total Amount Bet:</span>
+            <span class="info-value highlight">@Model.TotalBetAmount tokens</span>
+        </div>
+    </div>
+
+    <div class="bet-actions">
+        <a asp-controller="Matches" asp-action="Index" class="edit-btn">Manage Matches</a>
+        <a asp-controller="Teams" asp-action="Index" class="edit-btn">Manage Teams</a>
+        <a asp-controller="Tournaments" asp-action="Index" class="edit-btn">Manage Tournaments</a>
+    </div>
+
+</div>

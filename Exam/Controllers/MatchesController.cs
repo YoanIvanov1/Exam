@@ -12,12 +12,12 @@ namespace Exam.Controllers
             _matchService = matchService;
         }
 
-        // GET: All matches
-        public async Task<IActionResult> Index()
+        // GET: Matches with search, tournament filter and pagination
+        public async Task<IActionResult> Index(string? searchTerm, int? tournamentId, int page = 1)
         {
-            var matches = await _matchService.GetAllAsync();
+            var model = await _matchService.GetPagedAsync(searchTerm, tournamentId, page);
 
-            return View(matches);
+            return View(model);
         }
     }
 }

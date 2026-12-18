@@ -1,0 +1,40 @@
+@model MatchResultViewModel
+
+@{
+    ViewData["Title"] = "Set Result";
+}
+
+<div class="bet-crud-wrapper">
+    <h2 class="bet-crud-title">Set Result: @Model.TeamA vs @Model.TeamB</h2>
+
+    <div class="delete-info-box">
+        <p>Winning bets are paid @Exam.Common.BettingRules.WinMultiplier times their amount. A result can't be changed once it is saved.</p>
+    </div>
+
+    <form asp-action="Result" method="post" class="bet-crud-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <input type="hidden" asp-for="MatchId" />
+        <input type="hidden" asp-for="TeamAId" />
+        <input type="hidden" asp-for="TeamA" />
+        <input type="hidden" asp-for="TeamBId" />
+        <input type="hidden" asp-for="TeamB" />
+
+        <label asp-for="WinnerTeamId"></label>
+        <select asp-for="WinnerTeamId">
+            <option value="">Choose the winner</option>
+            <option value="@Model.TeamAId">@Model.TeamA</option>
+            <option value="@Model.TeamBId">@Model.TeamB</option>
+        </select>
+        <span asp-validation-for="WinnerTeamId" class="text-danger"></span>
+
+        <div class="bet-crud-actions">
+            <button type="submit" class="bet-btn-save">Save Result</button>
+            <a asp-action="Index" class="bet-btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

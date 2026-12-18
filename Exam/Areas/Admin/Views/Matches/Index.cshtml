@@ -1,0 +1,36 @@
+@model IEnumerable<MatchViewModel>
+
+@{
+    ViewData["Title"] = "Manage Matches";
+}
+
+<div class="matches-container">
+    <h1 class="matches-title">Manage Matches</h1>
+
+    <ul class="match-list">
+        @foreach (var match in Model)
+        {
+            <li class="match-item">
+                <span class="match-teams">@match.TeamA vs @match.TeamB</span>
+                <span class="match-info">@match.Tournament — @match.Date.ToString("MMMM dd, yyyy") — @match.Location</span>
+
+                @if (match.Winner != null)
+                {
+                    <span class="match-info">Winner: @match.Winner</span>
+                }
+                else
+                {
+                    <div class="bet-form">
+                        <a asp-action="Result" asp-route-id="@match.Id" class="bet-btn-save">Set Result</a>
+                        <a asp-action="Edit" asp-route-id="@match.Id" class="edit-btn">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@match.Id" class="bet-btn-delete">Delete</a>
+                    </div>
+                }
+            </li>
+        }
+    </ul>
+
+    <div class="bet-actions">
+        <a asp-action="Create" class="edit-btn">Add Match</a>
+    </div>
+</div>

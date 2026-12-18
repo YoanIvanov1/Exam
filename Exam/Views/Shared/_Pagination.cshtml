@@ -1,0 +1,28 @@
+@model PagedViewModel
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="pagination-bar" aria-label="Pages">
+        @if (Model.HasPreviousPage)
+        {
+            <a asp-all-route-data="Model.GetRouteValues()" asp-route-page="@(Model.CurrentPage - 1)" class="page-link">Previous</a>
+        }
+
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            if (i == Model.CurrentPage)
+            {
+                <span class="page-link active">@i</span>
+            }
+            else
+            {
+                <a asp-all-route-data="Model.GetRouteValues()" asp-route-page="@i" class="page-link">@i</a>
+            }
+        }
+
+        @if (Model.HasNextPage)
+        {
+            <a asp-all-route-data="Model.GetRouteValues()" asp-route-page="@(Model.CurrentPage + 1)" class="page-link">Next</a>
+        }
+    </nav>
+}

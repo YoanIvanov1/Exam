@@ -39,10 +39,8 @@ namespace Exam.Migrations
                     b.Property<DateTime>("PlacedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Team")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                    b.Property<int>("TeamId")
+                        .HasColumnType("int");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -51,6 +49,8 @@ namespace Exam.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("MatchId");
+
+                    b.HasIndex("TeamId");
 
                     b.HasIndex("UserId");
 
@@ -73,17 +73,27 @@ namespace Exam.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("TeamA")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                    b.Property<int>("TeamAId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("TeamB")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                    b.Property<int>("TeamBId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TournamentId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("WinnerTeamId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("TeamAId");
+
+                    b.HasIndex("TeamBId");
+
+                    b.HasIndex("TournamentId");
+
+                    b.HasIndex("WinnerTeamId");
 
                     b.ToTable("Matches");
 
@@ -91,34 +101,74 @@ namespace Exam.Migrations
                         new
                         {
                             Id = 1,
-                            Date = new DateTime(2024, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Date = new DateTime(2027, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium A",
-                            TeamA = "LR",
-                            TeamB = "G2"
+                            TeamAId = 1,
+                            TeamBId = 2,
+                            TournamentId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Date = new DateTime(2024, 7, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Date = new DateTime(2027, 1, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium B",
-                            TeamA = "KC",
-                            TeamB = "MKOI"
+                            TeamAId = 4,
+                            TeamBId = 3,
+                            TournamentId = 1
                         },
                         new
                         {
                             Id = 3,
-                            Date = new DateTime(2024, 7, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Date = new DateTime(2027, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium C",
-                            TeamA = "LR",
-                            TeamB = "KC"
+                            TeamAId = 1,
+                            TeamBId = 4,
+                            TournamentId = 1
                         },
                         new
                         {
                             Id = 4,
-                            Date = new DateTime(2024, 7, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Date = new DateTime(2027, 1, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Location = "Stadium D",
-                            TeamA = "G2",
-                            TeamB = "MKOI"
+                            TeamAId = 2,
+                            TeamBId = 3,
+                            TournamentId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Date = new DateTime(2027, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Stadium A",
+                            TeamAId = 1,
+                            TeamBId = 3,
+                            TournamentId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Date = new DateTime(2027, 4, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Stadium B",
+                            TeamAId = 2,
+                            TeamBId = 4,
+                            TournamentId = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Date = new DateTime(2027, 4, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Stadium C",
+                            TeamAId = 3,
+                            TeamBId = 4,
+                            TournamentId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Date = new DateTime(2027, 4, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Stadium D",
+                            TeamAId = 1,
+                            TeamBId = 2,
+                            TournamentId = 2
                         });
                 });
 
@@ -144,6 +194,9 @@ namespace Exam.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Teams");
 
@@ -175,6 +228,53 @@ namespace Exam.Migrations
                             Name = "KC",
                             Ranking = 4,
                             Region = "Europe"
+                        });
+                });
+
+            modelBuilder.Entity("Exam.Models.Tournament", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Region")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Tournaments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            EndDate = new DateTime(2027, 3, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Winter Split",
+                            Region = "Europe",
+                            StartDate = new DateTime(2027, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            EndDate = new DateTime(2027, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Spring Split",
+                            Region = "Europe",
+                            StartDate = new DateTime(2027, 4, 5, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 
@@ -244,6 +344,25 @@ namespace Exam.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "9e58066f-d7ab-405f-9637-513808e8b9fa",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "c2f8a3e1-5d4b-4f6a-9e7c-1b2d3e4f5a6b",
+                            Email = "admin@esports.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@ESPORTS.COM",
+                            NormalizedUserName = "ADMIN@ESPORTS.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEM3pe8igR+kGkAMuCszDygOc4BmeF7dpc0MTMSPM6jshwwhrC5tS8ODbwQmb1Mf75Q==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "7a04b3cf-b558-4bdf-8ac6-cad4f6460104",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@esports.com",
+                            WalletBalance = 5000
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -271,6 +390,22 @@ namespace Exam.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "1db653cc-9b44-4616-9e90-dde95018e415",
+                            ConcurrencyStamp = "3b04c634-f827-41af-9515-bee7c14a4588",
+                            Name = "Administrator",
+                            NormalizedName = "ADMINISTRATOR"
+                        },
+                        new
+                        {
+                            Id = "e5813707-b718-4eec-9cdc-b2be4034955a",
+                            ConcurrencyStamp = "b16f7f3d-bff6-472d-9bc6-539fcf9ae56c",
+                            Name = "User",
+                            NormalizedName = "USER"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -360,6 +495,13 @@ namespace Exam.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "9e58066f-d7ab-405f-9637-513808e8b9fa",
+                            RoleId = "1db653cc-9b44-4616-9e90-dde95018e415"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -391,6 +533,12 @@ namespace Exam.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Exam.Models.Team", "Team")
+                        .WithMany()
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Exam.Models.User", "User")
                         .WithMany("Bets")
                         .HasForeignKey("UserId")
@@ -399,7 +547,43 @@ namespace Exam.Migrations
 
                     b.Navigation("Match");
 
+                    b.Navigation("Team");
+
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Exam.Models.Match", b =>
+                {
+                    b.HasOne("Exam.Models.Team", "TeamA")
+                        .WithMany("MatchesAsTeamA")
+                        .HasForeignKey("TeamAId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Exam.Models.Team", "TeamB")
+                        .WithMany("MatchesAsTeamB")
+                        .HasForeignKey("TeamBId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Exam.Models.Tournament", "Tournament")
+                        .WithMany("Matches")
+                        .HasForeignKey("TournamentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Exam.Models.Team", "WinnerTeam")
+                        .WithMany()
+                        .HasForeignKey("WinnerTeamId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("TeamA");
+
+                    b.Navigation("TeamB");
+
+                    b.Navigation("Tournament");
+
+                    b.Navigation("WinnerTeam");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -456,6 +640,18 @@ namespace Exam.Migrations
             modelBuilder.Entity("Exam.Models.Match", b =>
                 {
                     b.Navigation("Bets");
+                });
+
+            modelBuilder.Entity("Exam.Models.Team", b =>
+                {
+                    b.Navigation("MatchesAsTeamA");
+
+                    b.Navigation("MatchesAsTeamB");
+                });
+
+            modelBuilder.Entity("Exam.Models.Tournament", b =>
+                {
+                    b.Navigation("Matches");
                 });
 
             modelBuilder.Entity("Exam.Models.User", b =>

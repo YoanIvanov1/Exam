@@ -17,6 +17,11 @@ namespace Exam.Data.Configurations
                 .WithMany(u => u.Bets)
                 .HasForeignKey(b => b.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasOne(b => b.Team)
+                .WithMany()
+                .HasForeignKey(b => b.TeamId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

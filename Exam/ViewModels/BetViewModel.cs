@@ -12,6 +12,8 @@ namespace Exam.ViewModels
 
         public int Amount { get; set; }
 
+        public string Status { get; set; } = null!;
+
         public DateTime PlacedAt { get; set; }
     }
 }

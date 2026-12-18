@@ -1,0 +1,30 @@
+@model IEnumerable<TournamentViewModel>
+
+@{
+    ViewData["Title"] = "Manage Tournaments";
+}
+
+<div class="teams-container">
+    <h1 class="teams-title">Manage Tournaments</h1>
+
+    <ul class="team-list">
+        @foreach (var tournament in Model)
+        {
+            <li class="team-item">
+                <span class="team-name">@tournament.Name</span>
+                <span class="team-meta">
+                    @tournament.Region — @tournament.StartDate.ToString("MMM dd, yyyy") to @tournament.EndDate.ToString("MMM dd, yyyy") — @tournament.MatchesCount matches
+                </span>
+
+                <div class="bet-form">
+                    <a asp-action="Edit" asp-route-id="@tournament.Id" class="edit-btn">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@tournament.Id" class="bet-btn-delete">Delete</a>
+                </div>
+            </li>
+        }
+    </ul>
+
+    <div class="bet-actions">
+        <a asp-action="Create" class="edit-btn">Add Tournament</a>
+    </div>
+</div>

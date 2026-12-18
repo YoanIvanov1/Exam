@@ -7,12 +7,23 @@ namespace Exam.Models
         public int Id { get; set; }
 
         [Required]
-        [StringLength(10)]
-        public string TeamA { get; set; } = null!;
+        public int TeamAId { get; set; }
+
+        public Team TeamA { get; set; } = null!;
 
         [Required]
-        [StringLength(10)]
-        public string TeamB { get; set; } = null!;
+        public int TeamBId { get; set; }
+
+        public Team TeamB { get; set; } = null!;
+
+        [Required]
+        public int TournamentId { get; set; }
+
+        public Tournament Tournament { get; set; } = null!;
+
+        public int? WinnerTeamId { get; set; }
+
+        public Team? WinnerTeam { get; set; }
 
         [Required]
         public DateTime Date { get; set; }

@@ -4,15 +4,17 @@
 
 <input type="hidden" asp-for="Id" />
 <input type="hidden" asp-for="MatchId" />
+<input type="hidden" asp-for="TeamAId" />
 <input type="hidden" asp-for="TeamA" />
+<input type="hidden" asp-for="TeamBId" />
 <input type="hidden" asp-for="TeamB" />
 
-<label asp-for="Team">Team</label>
-<select asp-for="Team">
-    <option value="@Model.TeamA">@Model.TeamA</option>
-    <option value="@Model.TeamB">@Model.TeamB</option>
+<label asp-for="TeamId"></label>
+<select asp-for="TeamId">
+    <option value="@Model.TeamAId">@Model.TeamA</option>
+    <option value="@Model.TeamBId">@Model.TeamB</option>
 </select>
-<span asp-validation-for="Team" class="text-danger"></span>
+<span asp-validation-for="TeamId" class="text-danger"></span>
 
 <label asp-for="Amount"></label>
 <input asp-for="Amount" />

@@ -17,8 +17,9 @@ namespace Exam.Models
         public Match Match { get; set; } = null!;
 
         [Required]
-        [StringLength(10)]
-        public string Team { get; set; } = null!;
+        public int TeamId { get; set; }
+
+        public Team Team { get; set; } = null!;
 
         [Range(1, 5000)]
         public int Amount { get; set; }

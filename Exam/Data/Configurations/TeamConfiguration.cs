@@ -8,6 +8,9 @@ namespace Exam.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Team> builder)
         {
+            builder.HasIndex(t => t.Name)
+                .IsUnique();
+
             builder.HasData(
                 new Team { Id = 1, Name = "LR", Region = "Europe", Ranking = 1 },
                 new Team { Id = 2, Name = "G2", Region = "Europe", Ranking = 2 },
